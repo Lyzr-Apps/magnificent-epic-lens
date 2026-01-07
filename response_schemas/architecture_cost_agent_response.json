@@ -1,0 +1,174 @@
+{
+  "agent_name": "Architecture & Cost Agent",
+  "agent_id": "695e421d571aa23089e7ac31",
+  "agent_purpose": "calculator",
+  "description": "Analyzes problem statements and returns structured cost analysis with architecture pattern, agent breakdown, token estimates, cost breakdown by category (agent creation, KB, model API, sessions), and monthly/deployment cost totals. Includes optimization suggestions.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "architecture_pattern": "string",
+      "agents_count": "number",
+      "agents_breakdown": [
+        {
+          "agent_name": "string",
+          "purpose": "string",
+          "complexity": "string"
+        }
+      ],
+      "kb_required": "boolean",
+      "estimated_sessions_monthly": "number",
+      "estimated_requests_daily": "number",
+      "average_tokens_per_request": {
+        "input": "number",
+        "output": "number"
+      },
+      "cost_breakdown": {
+        "agent_creation_costs": "number",
+        "kb_creation_cost": "number",
+        "kb_query_costs_monthly": "number",
+        "model_api_costs_monthly": "number",
+        "session_costs_monthly": "number",
+        "total_monthly_cost": "number"
+      },
+      "total_deployment_cost": "number",
+      "total_monthly_estimate": "number",
+      "architecture_recommendation": "string",
+      "key_assumptions": [
+        "string"
+      ],
+      "optimization_suggestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "model_used": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architecture_pattern": "MANAGER-SUBAGENT",
+      "agents_count": 4,
+      "agents_breakdown": [
+        {
+          "agent_name": "Manager Agent",
+          "purpose": "Orchestrates workflows, routes tasks between subagents, manages conditional logic, and ensures integration of data for business insights.",
+          "complexity": "high"
+        },
+        {
+          "agent_name": "CRM Data Agent",
+          "purpose": "Connects to CRM API, fetches relevant sales and customer data for analysis.",
+          "complexity": "medium"
+        },
+        {
+          "agent_name": "Google Analytics Agent",
+          "purpose": "Retrieves web performance and user behavior data from Google Analytics.",
+          "complexity": "medium"
+        },
+        {
+          "agent_name": "Salesforce Agent",
+          "purpose": "Pulls sales pipeline, account, and activity data from Salesforce API.",
+          "complexity": "medium"
+        }
+      ],
+      "kb_required": false,
+      "estimated_sessions_monthly": 600,
+      "estimated_requests_daily": 20,
+      "average_tokens_per_request": {
+        "input": 2000,
+        "output": 1000
+      },
+      "cost_breakdown": {
+        "agent_creation_costs": 2.0,
+        "kb_creation_cost": 0.0,
+        "kb_query_costs_monthly": 0.0,
+        "model_api_costs_monthly": 5.4,
+        "session_costs_monthly": 0.6,
+        "total_monthly_cost": 8.0
+      },
+      "total_deployment_cost": 2.0,
+      "total_monthly_estimate": 8.0,
+      "architecture_recommendation": "A manager-subagent pattern is optimal because it enables complex orchestration between parallel integrations (multiple data sources) and output channels (Slack). The manager coordinates data aggregation, analysis, and reporting logic to handle conditional flows and synchronize agent actions.",
+      "key_assumptions": [
+        "Daily average of 20 analysis/report requests.",
+        "Each request involves aggregating CRM, Salesforce, and Google Analytics data.",
+        "Slack communication is handled via webhook/API, included in the manager workflow."
+      ],
+      "optimization_suggestions": [
+        "Optimize data pull frequency to batch requests, reducing model API calls.",
+        "Cache recent data for repeat queries to minimize redundant integrations and token usage."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Architecture & Cost Agent",
+      "timestamp": "2024-06-15T14:00:00Z",
+      "model_used": "gpt-4.1"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture_pattern": "MANAGER-SUBAGENT",
+      "agents_count": 4,
+      "agents_breakdown": [
+        {
+          "agent_name": "Manager Agent",
+          "purpose": "Orchestrates workflows, routes tasks between subagents, manages conditional logic, and ensures integration of data for business insights.",
+          "complexity": "high"
+        },
+        {
+          "agent_name": "CRM Data Agent",
+          "purpose": "Connects to CRM API, fetches relevant sales and customer data for analysis.",
+          "complexity": "medium"
+        },
+        {
+          "agent_name": "Google Analytics Agent",
+          "purpose": "Retrieves web performance and user behavior data from Google Analytics.",
+          "complexity": "medium"
+        },
+        {
+          "agent_name": "Salesforce Agent",
+          "purpose": "Pulls sales pipeline, account, and activity data from Salesforce API.",
+          "complexity": "medium"
+        }
+      ],
+      "kb_required": false,
+      "estimated_sessions_monthly": 600,
+      "estimated_requests_daily": 20,
+      "average_tokens_per_request": {
+        "input": 2000,
+        "output": 1000
+      },
+      "cost_breakdown": {
+        "agent_creation_costs": 2.0,
+        "kb_creation_cost": 0.0,
+        "kb_query_costs_monthly": 0.0,
+        "model_api_costs_monthly": 5.4,
+        "session_costs_monthly": 0.6,
+        "total_monthly_cost": 8.0
+      },
+      "total_deployment_cost": 2.0,
+      "total_monthly_estimate": 8.0,
+      "architecture_recommendation": "A manager-subagent pattern is optimal because it enables complex orchestration between parallel integrations (multiple data sources) and output channels (Slack). The manager coordinates data aggregation, analysis, and reporting logic to handle conditional flows and synchronize agent actions.",
+      "key_assumptions": [
+        "Daily average of 20 analysis/report requests.",
+        "Each request involves aggregating CRM, Salesforce, and Google Analytics data.",
+        "Slack communication is handled via webhook/API, included in the manager workflow."
+      ],
+      "optimization_suggestions": [
+        "Optimize data pull frequency to batch requests, reducing model API calls.",
+        "Cache recent data for repeat queries to minimize redundant integrations and token usage."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Architecture & Cost Agent",
+      "timestamp": "2024-06-15T14:00:00Z",
+      "model_used": "gpt-4.1"
+    }
+  },
+  "test_timestamp": "2026-01-07T11:25:33.313182",
+  "test_passed": true
+}
